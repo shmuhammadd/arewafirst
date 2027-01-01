@@ -32,7 +32,7 @@
     for (var k = 1; k <= 3; k++) if (near[k][1] > i || k === 1) links.push([i, near[k][1]]);
   });
 
-  // Signals: bright dots that travel along the links from point to point.
+  // Signals: dots that travel along the links from point to point.
   var next = pts.map(function () { return []; });
   links.forEach(function (l) { next[l[0]].push(l[1]); next[l[1]].push(l[0]); });
   var signals = [];
@@ -62,7 +62,6 @@
     var ca = Math.cos(ang), sa = Math.sin(ang), ct = Math.cos(tilt), st = Math.sin(tilt);
     var size = Math.min(w, h) * 0.6;
     ctx.clearRect(0, 0, w, h);
-    ctx.globalCompositeOperation = 'lighter';          // overlapping light adds up, so dense parts glow
     for (var i = 0; i < pts.length; i++) {
       var p = pts[i], x = p[0] * ca + p[2] * sa, z = p[2] * ca - p[0] * sa;
       var y = p[1] * ct - z * st; z = p[1] * st + z * ct;
@@ -72,12 +71,12 @@
     ctx.lineWidth = 1;
     for (var k = 0; k < links.length; k++) {
       var a = proj[links[k][0]], b = proj[links[k][1]];
-      ctx.strokeStyle = 'rgba(96,140,255,' + (0.06 + 0.42 * (a[2] + b[2]) / 2).toFixed(3) + ')';
+      ctx.strokeStyle = 'rgba(67,96,184,' + (0.10 + 0.38 * (a[2] + b[2]) / 2).toFixed(3) + ')';
       ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
     }
     for (i = 0; i < pts.length; i++) {
       var q = proj[i];
-      dot(q[0], q[1], 0.8 + 1.6 * q[2], 'rgba(150,185,255,' + (0.25 + 0.7 * q[2]).toFixed(3) + ')');
+      dot(q[0], q[1], 0.8 + 1.6 * q[2], 'rgba(56,82,177,' + (0.24 + 0.64 * q[2]).toFixed(3) + ')');
     }
     for (k = 0; k < signals.length; k++) {
       var g = signals[k];
@@ -85,10 +84,9 @@
       if (g.p >= 1) { var opts = next[g.b]; g.a = g.b; g.b = opts[Math.floor(Math.random() * opts.length)]; g.p = 0; }
       var A = proj[g.a], B = proj[g.b], sx = A[0] + (B[0] - A[0]) * g.p, sy = A[1] + (B[1] - A[1]) * g.p;
       var depth = A[2] + (B[2] - A[2]) * g.p;
-      dot(sx, sy, 5 + 7 * depth, 'rgba(90,150,255,' + (0.10 + 0.14 * depth).toFixed(3) + ')');
-      dot(sx, sy, 1.4 + 1.6 * depth, 'rgba(220,235,255,' + (0.5 + 0.5 * depth).toFixed(3) + ')');
+      dot(sx, sy, 5 + 7 * depth, 'rgba(88,115,220,' + (0.09 + 0.16 * depth).toFixed(3) + ')');
+      dot(sx, sy, 1.4 + 1.6 * depth, 'rgba(44,67,189,' + (0.48 + 0.52 * depth).toFixed(3) + ')');
     }
-    ctx.globalCompositeOperation = 'source-over';
   }
 
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches, visible = true;
