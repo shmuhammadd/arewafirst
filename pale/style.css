@@ -204,6 +204,8 @@ img.photo { display: block; height: auto; }
 
 /* mentors */
 .mentors { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 2.25rem 1.5rem; }
+.group-h { font-size: 1.5rem; margin: 3rem 0 0; padding-bottom: 0.6rem; border-bottom: 1px solid var(--rule); }
+.page-h + .group-h { margin-top: 1.5rem; }
 .mentors .photo { width: 8.5rem; font-size: 2rem; margin-bottom: 1.1rem; }
 .mentors .photo.empty { background: none; border-style: dashed; border-color: var(--rule-ui); box-shadow: none; }
 .mentors h3 { font-size: 1.25rem; }
